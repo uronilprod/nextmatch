@@ -1,2 +1,188 @@
+@font-face {
+  font-family: 'TeamTitle';
+  src: url('../assets/fonts/Radikal-Bold.ttf') format('truetype');
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: #1a1a1a;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#nextmatch-logo {
+  width: 500px;
+  max-width: 90%;
+  height: auto;
+}
+
+main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 40px;
+}
+
+#carousel-container {
+  perspective: 1000px;
+}
+
+#carousel-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.carousel-button {
+  background-color: #1a1a1a;
+  border: none;
+  color: #444;
+}
+
+.carousel-button:hover {
+  color: #64bec8;
+}
+
+#teams-container {
+  position: relative;
+  transform-style: preserve-3d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 500px;
+  width: 1500px;
+  transform: translateZ(-1300px) rotateY(0deg);
+  transition: transform 0.3s ease-in-out;
+}
+
+.team-card-button {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 250px;
+  height: 350px;
+  background-color: inherit;
+  border: 1px solid #444;
+  color: white;
+  border-radius: 20px;
+  font-family: 'TeamTitle', Arial, sans-serif;
+  font-size: 27px;
+  box-shadow:
+    0 -1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 0 76px -10px #64bec8,
+    inset 0 0 5.6rem -10px #64bec8;
+  filter: brightness(30%);
+  transition:
+    filter 0.3s ease-in-out,
+    border 0.3s ease-in-out,
+    translate 0.3s ease-in-out;
+}
+
+.team-card-button.active {
+  filter: brightness(100%);
+  border: 1px solid #00e5ff;
+}
+
+.team-card-button.active:hover {
+  translate: 0 -6px;
+}
+
+.input-container {
+  position: relative;
+  width: 500px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.input-container input {
+  background: #1a1a1a;
+  border: 1px solid #444;
+  outline: none;
+  font-size: 16px;
+  border-radius: 20px;
+  padding: 14px 12px;
+  width: 100%;
+  height: 60px;
+  transition: 0.4s;
+  color: white;
+}
+
+.input-container input:focus {
+  border-color: #64bec8;
+  box-shadow: 0 0 15px #64bec8;
+}
+
+.input-container label {
+  position: absolute;
+  left: 12px;
+  top: 14px;
+  transition: 0.4s;
+  background: #1a1a1a;
+  color: white;
+  padding: 0 5px;
+}
+
+.input-container input:focus + label,
+.input-container input:not(:placeholder-shown) + label {
+  top: -8px;
+  font-size: 16px;
+  color: #64bec8;
+}
+
+#search-suggestions {
+  visibility: hidden;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  top: 100%;
+  width: 100%;
+  background: #1a1a1a;
+  border: 1px solid #444;
+  font-size: 16px;
+  border-radius: 20px;
+  padding: 14px 12px;
+  color: white;
+}
+
+#search-suggestions.active {
+  visibility: visible;
+}
+
+.team-name-suggestion {
+  border: none;
+  background-color: #1a1a1a;
+  color: white;
+  text-align: left;
+}
+
+.team-name-suggestion:hover {
+  color: #64bec8;
+}
+
+.no-suggestions {
+  color: #ff6b6b;
 }
