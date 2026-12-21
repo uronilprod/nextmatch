@@ -12,16 +12,35 @@
 }
 
 body {
-  background: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   margin: 0;
+  background: #1a1a1a;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#nextmatch-logo {
+  width: 500px;
+  max-width: 90%;
+  height: auto;
 }
 
 main {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
-  height: 100vh;
   gap: 40px;
 }
 
@@ -64,24 +83,32 @@ main {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 200px;
-  height: 300px;
+  width: 250px;
+  height: 350px;
   background-color: inherit;
-  border: 2px solid #444;
+  border: 1px solid #444;
   color: white;
   border-radius: 20px;
   font-family: 'TeamTitle', Arial, sans-serif;
-  font-size: 20px;
+  font-size: 27px;
   box-shadow:
     0 -1px 1px rgba(255, 255, 255, 0.9),
     inset 0 0 76px -10px #64bec8,
     inset 0 0 5.6rem -10px #64bec8;
   filter: brightness(30%);
-  transition: filter 0.3s ease-in-out;
+  transition:
+    filter 0.3s ease-in-out,
+    border 0.3s ease-in-out,
+    translate 0.3s ease-in-out;
 }
 
 .team-card-button.active {
   filter: brightness(100%);
+  border: 1px solid #00e5ff;
+}
+
+.team-card-button.active:hover {
+  translate: 0 -6px;
 }
 
 .input-container {
@@ -92,12 +119,13 @@ main {
 
 .input-container input {
   background: #1a1a1a;
-  border: 2px solid #444;
+  border: 1px solid #444;
   outline: none;
   font-size: 16px;
   border-radius: 20px;
   padding: 14px 12px;
   width: 100%;
+  height: 60px;
   transition: 0.4s;
   color: white;
 }
@@ -122,4 +150,39 @@ main {
   top: -8px;
   font-size: 16px;
   color: #64bec8;
+}
+
+#search-suggestions {
+  visibility: hidden;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  top: 100%;
+  width: 100%;
+  background: #1a1a1a;
+  border: 1px solid #444;
+  font-size: 16px;
+  border-radius: 20px;
+  padding: 14px 12px;
+  color: white;
+}
+
+#search-suggestions.active {
+  visibility: visible;
+}
+
+.team-name-suggestion {
+  border: none;
+  background-color: #1a1a1a;
+  color: white;
+  text-align: left;
+}
+
+.team-name-suggestion:hover {
+  color: #64bec8;
+}
+
+.no-suggestions {
+  color: #ff6b6b;
 }
