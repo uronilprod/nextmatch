@@ -1,6 +1,6 @@
 const teamsContainer = document.querySelector('#teams-container');
 
-export function renderTeams(teams) {
+export function renderTeams(teams, onTeamSelect) {
   teams.forEach((team, index) => {
     const yRotateAngle = index * (360 / teams.length);
     const teamCard = document.createElement('button');
@@ -11,6 +11,10 @@ export function renderTeams(teams) {
 
     const teamName = document.createElement('span');
     teamName.textContent = team.name;
+
+    teamCard.addEventListener('click', () => {
+      onTeamSelect(team);
+    });
 
     teamCard.append(teamLogo, teamName);
     teamCard.style.transform = `rotateY(${yRotateAngle}deg) translateZ(1400px)`;
