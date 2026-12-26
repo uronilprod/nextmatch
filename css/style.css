@@ -314,3 +314,22 @@ main {
 .away-team-info {
   color: #cccaca;
 }
+
+#back-to-carousel {
+  background: none;
+  border: none;
+  color: #cccaca;
+  font-size: 15px;
+}
+
+#back-to-carousel:hover {
+  color: #64bec8;
+}
+
+#team-selection-screen, #team-details-screen {
+  visibility: hidden;
+}
+
+#team-selection-screen.active, #team-details-screen.active {
+  visibility: visible;
+}

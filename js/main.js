@@ -4,6 +4,7 @@ import { renderTeams } from './render-teams.js';
 import { initCarousel } from './carousel.js';
 import { initTeamSearch } from './team-search.js';
 import { renderTeamInfo, renderLastMatch, renderNextMatch } from './team-details.js';
+import { changeScreen } from './screen-navigation.js';
 
 const teams = await fetchEPLTeams();
 
@@ -14,8 +15,7 @@ renderTeams(teams, async (team) => {
   renderTeamInfo(team);
   renderLastMatch(lastMatch, team);
   renderNextMatch(nextMatch, team);
-  console.log(lastMatch);
-  console.log(nextMatch);
+  changeScreen('team-details-screen');
 });
 
 const rotateToIndex = initCarousel(teams.length);
