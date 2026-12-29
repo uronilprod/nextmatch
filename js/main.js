@@ -6,18 +6,49 @@ import { initTeamSearch } from './team-search.js';
 import { renderTeamInfo, renderLastMatch, renderNextMatch } from './team-details.js';
 import { changeScreen } from './screen-navigation.js';
 
-const teams = await fetchEPLTeams();
+const loadingIndicator = document.querySelector('#loading-indicator');
 
-renderTeams(teams, async (team) => {
-  const teamSchedule = await fetchTeamSchedule(team.id);
-  const lastMatch = getLastFinishedMatch(teamSchedule);
-  const nextMatch = getNextMatch(teamSchedule);
-  renderTeamInfo(team);
-  renderLastMatch(lastMatch, team);
-  renderNextMatch(nextMatch, team);
-  changeScreen('team-details-screen');
-});
+const spinner = document.querySelector('#spinner');
 
-const rotateToIndex = initCarousel(teams.length);
+const loadingText = document.querySelector('#loading-text');
 
-initTeamSearch(teams, rotateToIndex);
+loadingIndicator.classList.add('active');
+spinner.classList.add('large');
+
+try {
+  const teams = await fetchEPLTeams();
+
+  let isLoading = false;
+
+  renderTeams(teams, async (team) => {
+    if (isLoading) {
+      return;
+    }
+
+    isLoading = true;
+
+    loadingIndicator.classList.add('active');
+    loadingText.textContent = 'Loading matches...';
+    
+    const teamSchedule = await fetchTeamSchedule(team.id);
+    const lastMatch = getLastFinishedMatch(teamSchedule);
+    const nextMatch = getNextMatch(teamSchedule);
+
+    renderTeamInfo(team);
+    renderLastMatch(lastMatch, team);
+    renderNextMatch(nextMatch, team);
+    changeScreen('team-details-screen');
+    
+    isLoading = false;
+    loadingIndicator.classList.remove('active');
+  });
+
+  const rotateToIndex = initCarousel(teams.length);
+
+  initTeamSearch(teams, rotateToIndex);
+} catch (error) {
+  console.log(error);
+} finally {
+  loadingIndicator.classList.remove('active');
+  spinner.classList.remove('large');
+}

@@ -5,7 +5,7 @@ export function renderTeams(teams, onTeamSelect) {
     const yRotateAngle = index * (360 / teams.length);
     const teamCard = document.createElement('button');
     teamCard.classList.add('team-card-button');
-
+    
     const teamLogo = document.createElement('img');
     teamLogo.src = `./assets/logos/${team.id}.png`;
 
@@ -13,7 +13,9 @@ export function renderTeams(teams, onTeamSelect) {
     teamName.textContent = team.name;
 
     teamCard.addEventListener('click', () => {
-      onTeamSelect(team);
+      if (teamCard.classList.contains('active')) {
+        onTeamSelect(team);
+      }
     });
 
     teamCard.append(teamLogo, teamName);
