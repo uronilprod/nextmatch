@@ -29,18 +29,22 @@ try {
 
     loadingIndicator.classList.add('active');
     loadingText.textContent = 'Loading matches...';
-    
-    const teamSchedule = await fetchTeamSchedule(team.id);
-    const lastMatch = getLastFinishedMatch(teamSchedule);
-    const nextMatch = getNextMatch(teamSchedule);
 
-    renderTeamInfo(team);
-    renderLastMatch(lastMatch, team);
-    renderNextMatch(nextMatch, team);
-    changeScreen('team-details-screen');
-    
-    isLoading = false;
-    loadingIndicator.classList.remove('active');
+    try {
+      const teamSchedule = await fetchTeamSchedule(team.id);
+      const lastMatch = getLastFinishedMatch(teamSchedule);
+      const nextMatch = getNextMatch(teamSchedule);
+
+      renderTeamInfo(team);
+      renderLastMatch(lastMatch, team);
+      renderNextMatch(nextMatch, team);
+      changeScreen('team-details-screen');
+    } catch (error) {
+      console.log(error);
+    } finally {
+      isLoading = false;
+      loadingIndicator.classList.remove('active');
+    }
   });
 
   const rotateToIndex = initCarousel(teams.length);
