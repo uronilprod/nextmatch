@@ -13,6 +13,7 @@ const competitionNames = {
 
 export function renderTeamInfo(team) {
   teamInfo.innerHTML = '';
+
   const teamLogo = document.createElement('img');
   teamLogo.src = `./assets/logos/${team.id}.png`;
 
@@ -24,13 +25,23 @@ export function renderTeamInfo(team) {
 
 export function renderLastMatch(lastMatch, team) {
   lastMatchCard.innerHTML = '';
+
+  const lastMatchTitle = document.createElement('h1');
+  lastMatchTitle.textContent = 'LAST MATCH';
+
+  if (lastMatch === undefined) {
+    const noMatchInfo = document.createElement('span');
+    noMatchInfo.textContent = 'No matches played';
+    noMatchInfo.classList.add('no-match-info');
+
+    lastMatchCard.append(lastMatchTitle, noMatchInfo);
+    return;
+  }
+
   const isHome = lastMatch.homeTeam.id === team.id;
   const teamGoals = isHome ? lastMatch.score.home : lastMatch.score.away;
   const opponentGoals = isHome ? lastMatch.score.away : lastMatch.score.home;
   const date = new Date(lastMatch.kickoffAt);
-
-  const title = document.createElement('h1');
-  title.textContent = 'LAST MATCH';
 
   const league = document.createElement('span');
   league.classList.add('league-match-info');
@@ -89,7 +100,7 @@ export function renderLastMatch(lastMatch, team) {
   matchMeta.append(matchVenue, matchDate);
   opponentsDetails.append(homeTeamInfo, finalScore, awayTeamInfo);
   lastMatchCard.append(
-    title,
+    lastMatchTitle,
     league,
     matchMeta,
     opponentsDetails,
@@ -100,13 +111,23 @@ export function renderLastMatch(lastMatch, team) {
 
 export function renderNextMatch(nextMatch, team) {
   nextMatchCard.innerHTML = '';
+
+  const nextMatchTitle = document.createElement('h1');
+  nextMatchTitle.classList.add('nextmatch-title');
+  nextMatchTitle.textContent = 'NEXT MATCH';
+
+  if (nextMatch === undefined) {
+    const noMatchInfo = document.createElement('span');
+    noMatchInfo.textContent = 'TBD';
+    noMatchInfo.classList.add('no-match-info');
+
+    nextMatchCard.append(nextMatchTitle, noMatchInfo);
+    return;
+  }
+
   const isHome = nextMatch.homeTeam.id === team.id;
 
   const date = new Date(nextMatch.kickoffAt);
-
-  const nextmatchTitle = document.createElement('h1');
-  nextmatchTitle.classList.add('nextmatch-title');
-  nextmatchTitle.textContent = 'NEXT MATCH';
 
   const league = document.createElement('span');
   league.classList.add('league-match-info');
@@ -167,7 +188,7 @@ export function renderNextMatch(nextMatch, team) {
   matchMeta.append(matchVenue, matchDate);
   opponentsDetails.append(homeTeamInfo, versus, awayTeamInfo);
   nextMatchCard.append(
-    nextmatchTitle,
+    nextMatchTitle,
     league,
     matchMeta,
     opponentsDetails,

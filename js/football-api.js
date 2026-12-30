@@ -7,6 +7,11 @@ export async function fetchEPLTeams() {
   const response = await fetch(`${BASE_URL}/standings?competition=comp_premier_league_eng`, {
     headers: { Authorization: `Bearer ${API_KEY}` },
   });
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch EPL teams: ${response.status}.`);
+  }
+
   const result = await response.json();
 
   const eplTeams = result.data.table.map((elem) => ({ id: elem.team.id, name: elem.team.name }));
@@ -19,6 +24,11 @@ async function fetchMatchesByTeamId(teamId) {
   const response = await fetch(`${BASE_URL}/matches?team=${teamId}&season=${currentSeason}`, {
     headers: { Authorization: `Bearer ${API_KEY}` },
   });
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch matches by team id ${response.status}.`);
+  }
+
   const result = await response.json();
 
   return result;
@@ -45,9 +55,16 @@ export async function fetchTeamSchedule(teamId) {
 
   const allMatchesData = teamIds.map((id) => fetchMatchesByTeamId(id));
 
-  const result = await Promise.all(allMatchesData);
+  const result = (await Promise.allSettled(allMatchesData)).filter(
+    (promise) => promise.status === 'fulfilled'
+  );
 
-  const allMatches = [result[0].data, result[1].data]
+  if (result.length === 0) {
+    throw new Error('Failed to fetch team schedule.');
+  }
+
+  const allMatches = result
+    .map((item) => item.value.data)
     .flat()
     .sort((a, b) => new Date(a.kickoffAt) - new Date(b.kickoffAt));
 

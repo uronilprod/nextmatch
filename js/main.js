@@ -6,6 +6,8 @@ import { initTeamSearch } from './team-search.js';
 import { renderTeamInfo, renderLastMatch, renderNextMatch } from './team-details.js';
 import { changeScreen } from './screen-navigation.js';
 
+const errorMessage = document.querySelector('#error-message');
+
 const loadingIndicator = document.querySelector('#loading-indicator');
 
 const spinner = document.querySelector('#spinner');
@@ -27,12 +29,16 @@ try {
 
     isLoading = true;
 
+    errorMessage.classList.remove('active');
+
     loadingIndicator.classList.add('active');
     loadingText.textContent = 'Loading matches...';
 
     try {
       const teamSchedule = await fetchTeamSchedule(team.id);
+
       const lastMatch = getLastFinishedMatch(teamSchedule);
+
       const nextMatch = getNextMatch(teamSchedule);
 
       renderTeamInfo(team);
@@ -41,6 +47,8 @@ try {
       changeScreen('team-details-screen');
     } catch (error) {
       console.log(error);
+      errorMessage.textContent = 'Failed to load matches. Please try again.';
+      errorMessage.classList.add('active');
     } finally {
       isLoading = false;
       loadingIndicator.classList.remove('active');
@@ -52,6 +60,8 @@ try {
   initTeamSearch(teams, rotateToIndex);
 } catch (error) {
   console.log(error);
+  errorMessage.textContent = 'Failed to load teams. Please reload the page.';
+  errorMessage.classList.add('active');
 } finally {
   loadingIndicator.classList.remove('active');
   spinner.classList.remove('large');
